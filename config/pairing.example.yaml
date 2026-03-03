@@ -1,0 +1,73 @@
+# DM 配对安全系统配置示例
+
+# 存储路径
+storage_path: "data/pairing"
+
+# 默认配对策略
+# - pairing: 需要配对批准（默认）
+# - open: 开放模式，所有用户可访问
+# - closed: 关闭模式，只允许白名单用户
+default_policy: "pairing"
+
+# 配对码有效期（小时）
+code_expiry_hours: 24
+
+# 消息模板语言
+# - zh: 中文
+# - en: 英文
+message_language: "zh"
+
+# 通道特定策略
+# 可以为不同通道设置不同的策略
+channel_policies:
+  telegram: "pairing"
+  discord: "open"
+  slack: "closed"
+  wechat: "pairing"
+  feishu: "pairing"
+  dingtalk: "pairing"
+
+# 自定义消息模板（可选）
+# 如果不设置，将使用默认模板
+custom_templates:
+  # pairing_request: "你好！你的配对码是 {code}，请联系管理员。"
+  # pairing_pending: "你的配对请求正在等待批准，配对码：{code}"
+  # approval: "欢迎！你的配对请求已被批准。"
+  # rejection: "抱歉，你的配对请求已被拒绝。"
+  # closed: "此通道当前处于关闭模式，只有白名单用户可以访问。"
+
+# 自动清理配置
+auto_cleanup:
+  # 是否启用自动清理
+  enabled: true
+  # 清理间隔（秒）
+  interval: 3600  # 每小时
+
+# 日志配置
+logging:
+  # 日志级别
+  level: "INFO"
+  # 日志文件
+  file: "logs/pairing.log"
+  # 是否记录审计日志
+  audit: true
+
+# 安全配置
+security:
+  # 配对码字符集（不建议修改）
+  charset: "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+  # 配对码长度（不建议修改）
+  code_length: 6
+  # 生成配对码的最大重试次数
+  max_retries: 3
+
+# 备份配置
+backup:
+  # 是否启用自动备份
+  enabled: false
+  # 备份间隔（秒）
+  interval: 86400  # 每天
+  # 备份目录
+  directory: "backups/pairing"
+  # 保留备份数量
+  keep_count: 7

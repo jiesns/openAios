@@ -1,0 +1,125 @@
+# 跨平台消息同步配置示例
+
+message_sync:
+  # 是否启用消息同步
+  enabled: true
+  
+  # 同步规则
+  rules:
+    # 规则 1: Telegram 广播到 Discord 和 Slack
+    - name: "telegram_broadcast"
+      mode: "broadcast"  # broadcast, mirror, forward, selective
+      source_platforms:
+        - "telegram"
+      target_platforms:
+        - "discord"
+        - "slack"
+      enabled: true
+      
+      # 用户映射
+      user_mapping:
+        telegram:
+          "123456789":  # Telegram 用户 ID
+            discord: "987654321"  # Discord 用户 ID
+            slack: "U123ABC456"   # Slack 用户 ID
+      
+      # 过滤器（可选）
+      filters:
+        keywords:
+          - "重要"
+          - "紧急"
+    
+    # 规则 2: Telegram 和 Discord 双向镜像
+    - name: "telegram_discord_mirror"
+      mode: "mirror"
+      source_platforms:
+        - "telegram"
+        - "discord"
+      target_platforms:
+        - "telegram"
+        - "discord"
+      enabled: true
+      
+      user_mapping:
+        telegram:
+          "123456789":
+            discord: "987654321"
+        discord:
+          "987654321":
+            telegram: "123456789"
+    
+    # 规则 3: WhatsApp 转发到 Slack（仅工作消息）
+    - name: "whatsapp_to_slack_work"
+      mode: "forward"
+      source_platforms:
+        - "whatsapp"
+      target_platforms:
+        - "slack"
+      enabled: true
+      
+      user_mapping:
+        whatsapp:
+          "+8613800138000":
+            slack: "U123ABC456"
+      
+      filters:
+        keywords:
+          - "工作"
+          - "项目"
+          - "会议"
+          - "deadline"
+    
+    # 规则 4: 选择性同步（特定用户和频道）
+    - name: "selective_team_sync"
+      mode: "selective"
+      source_platforms:
+        - "telegram"
+      target_platforms:
+        - "discord"
+        - "slack"
+      enabled: true
+      
+      user_mapping:
+        telegram:
+          "user_001":
+            discord: "discord_001"
+            slack: "slack_001"
+          "user_002":
+            discord: "discord_002"
+            slack: "slack_002"
+      
+      filters:
+        users:
+          - "user_001"
+          - "user_002"
+        channels:
+          - "team_channel_id"
+        keywords:
+          - "项目"
+          - "任务"
+
+  # 同步历史配置
+  history:
+    max_records: 1000  # 最大历史记录数
+    
+  # 日志配置
+  log_level: "INFO"
+
+# 使用说明：
+# 1. 复制此文件为 message_sync.yaml
+# 2. 根据需要配置同步规则
+# 3. 填入正确的用户 ID 映射
+# 4. 设置过滤器（可选）
+# 5. 启动消息同步系统
+
+# 同步模式说明：
+# - broadcast: 从一个平台广播到多个平台
+# - mirror: 多个平台之间双向同步
+# - forward: 单向转发
+# - selective: 根据过滤器选择性同步
+
+# 用户 ID 获取方法：
+# - Telegram: 发送消息给 @userinfobot
+# - Discord: 开启开发者模式，右键用户 -> 复制 ID
+# - Slack: 点击用户资料 -> 更多 -> 复制成员 ID
+# - WhatsApp: 电话号码（包含国家代码，如 +8613800138000）

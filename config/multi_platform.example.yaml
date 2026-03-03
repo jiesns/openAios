@@ -1,0 +1,75 @@
+# 多平台聊天配置示例
+
+platforms:
+  # Telegram 配置
+  telegram:
+    enabled: true
+    bot_token: "YOUR_TELEGRAM_BOT_TOKEN"  # 从 @BotFather 获取
+    # 获取方式：
+    # 1. 在 Telegram 搜索 @BotFather
+    # 2. 发送 /newbot 创建新 bot
+    # 3. 按提示设置名称
+    # 4. 获取 token
+  
+  # Discord 配置
+  discord:
+    enabled: false
+    bot_token: "YOUR_DISCORD_BOT_TOKEN"  # 从 Discord Developer Portal 获取
+    # 获取方式：
+    # 1. 访问 https://discord.com/developers/applications
+    # 2. 创建新应用
+    # 3. 在 Bot 页面创建 bot
+    # 4. 复制 token
+    # 5. 启用 MESSAGE CONTENT INTENT
+  
+  # 微信配置
+  wechat:
+    enabled: false
+    # 使用 itchat 库，需要扫码登录
+    # 注意：微信网页版 API 可能不稳定
+  
+  # HTTP/Web 配置
+  http:
+    enabled: true
+    host: "0.0.0.0"
+    port: 18080
+
+# 提醒系统配置
+reminders:
+  enabled: true
+  check_interval: 60  # 检查间隔（秒）
+  data_dir: "data/reminders"
+
+# 代理配置
+agent:
+  # LLM 配置
+  llm:
+    provider: "openai"  # openai, anthropic, etc.
+    model: "gpt-4"
+    api_key: "YOUR_API_KEY"
+    temperature: 0.7
+    max_tokens: 2000
+  
+  # 系统提示词
+  system_prompt: |
+    你是 AIOS v2 智能助手，可以帮助用户：
+    
+    1. 管理项目和任务
+    2. 组织知识和文档
+    3. 规划学习路径
+    4. 设置提醒和通知
+    5. 回答问题和提供建议
+    
+    你可以使用以下命令：
+    - /remind <时间> <内容> - 设置提醒
+    - /list_reminders - 查看我的提醒
+    - /cancel_reminder <ID> - 取消提醒
+    - /help - 查看帮助
+    
+    请友好、专业地回答用户的问题。
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  file: "logs/multi_platform.log"

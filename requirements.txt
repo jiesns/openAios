@@ -1,0 +1,28 @@
+# AIOS v2 核心依赖
+
+# Web 框架
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# 数据库
+sqlalchemy>=2.0.0
+
+# 配置管理
+pyyaml>=6.0
+
+# 向量数据库
+chromadb>=0.4.0
+
+# 网络请求
+requests>=2.31.0
+httpx>=0.24.0
+aiohttp>=3.8.0
+
+# 异步支持
+aiofiles>=23.0.0
+
+# 日志和监控
+python-json-logger>=2.0.0
+
+# 工具库
+python-dateutil>=2.8.0

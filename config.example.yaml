@@ -1,0 +1,108 @@
+# AIOS v2 配置示例
+
+gateway:
+  host: "127.0.0.1"
+  port: 18789
+  max_connections: 100
+  log_level: "INFO"
+
+agents:
+  max_concurrent: 10
+  workspace_root: "./workspaces"
+  roles:
+    architect:
+      description: "系统设计和任务分解"
+      default_skills:
+        - code_analysis
+        - file_system
+    coder:
+      description: "代码实现和重构"
+      default_skills:
+        - code_analysis
+        - file_system
+        - git
+    researcher:
+      description: "信息研究和分析"
+      default_skills:
+        - web_search
+        - file_system
+    debugger:
+      description: "问题诊断和修复"
+      default_skills:
+        - code_analysis
+        - bash
+        - git
+    tester:
+      description: "测试设计和执行"
+      default_skills:
+        - bash
+        - file_system
+        - code_analysis
+
+memory:
+  embedding_model: "text-embedding-3-small"
+  vector_db_path: "./data/chroma"
+  similarity_threshold: 0.7
+  hybrid_search_weights:
+    vector: 0.7
+    bm25: 0.3
+
+skills:
+  workspace_path: "./workspaces/{agent_id}/skills"
+  user_path: "~/.aios/skills"
+  bundled_path: "./bundled_skills"
+  hot_reload: true
+
+tool_policy:
+  default_permission: "read_only"
+  policies:
+    bash:
+      permission_level: "elevated"
+      allowed_operations: ["ls", "cat", "grep", "pwd"]
+      denied_operations: ["rm", "curl", "wget"]
+      require_confirmation: true
+      sandbox_enabled: true
+    file_system:
+      permission_level: "safe_write"
+      allowed_operations: ["read", "write", "list"]
+      denied_operations: []
+      require_confirmation: false
+      sandbox_enabled: true
+
+heartbeat:
+  enabled: true
+  interval: 1800  # 30 分钟
+  active_hours:
+    start: "08:00"
+    end: "22:00"
+  checklist_file: "HEARTBEAT.md"
+
+api:
+  # OpenAI API (GPT-4, GPT-3.5 等)
+  openai_api_key: ${OPENAI_API_KEY}
+  
+  # Anthropic API (Claude 系列)
+  anthropic_api_key: ${ANTHROPIC_API_KEY}
+  
+  # 智谱 AI API (GLM-4 等)
+  zhipu_api_key: ${ZHIPU_API_KEY}
+  
+  # DeepSeek API (DeepSeek-V2 等)
+  deepseek_api_key: ${DEEPSEEK_API_KEY}
+  
+  # 千问 API (Qwen 系列)
+  qwen_api_key: ${QWEN_API_KEY}
+  
+  rate_limit: 100  # 每分钟请求数
+
+monitoring:
+  enable_prometheus: true
+  metrics_port: 9090
+  log_file: "./logs/aios.log"
+  log_rotation: "daily"
+  log_retention: 7  # 天数
+
+persistence:
+  db_path: "./data/aios.db"
+  backup_interval: 3600  # 1 小时
+  backup_retention: 24  # 备份数量

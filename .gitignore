@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyc
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# Poetry
+poetry.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+.hypothesis/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.coveragerc
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# openAios specific
+config.yaml
+workspaces/
+workspace/
+data/backups/
+data/cron/
+data/knowledge_graph/
+data/memory/
+data/pairing/
+logs/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.kiro/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+nul
+tmpclaude-*
+.cache/
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+
+# History/Archive (optional)
+docs/history/
+docs/testing/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~

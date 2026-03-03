@@ -1,0 +1,32 @@
+# WhatsApp 适配器配置示例
+
+whatsapp:
+  # 是否启用 WhatsApp 适配器
+  enabled: true
+  
+  # WhatsApp Business API 配置
+  phone_number_id: "YOUR_PHONE_NUMBER_ID"  # 从 Facebook Developers 获取
+  access_token: "YOUR_ACCESS_TOKEN"        # Facebook Graph API 访问令牌
+  verify_token: "YOUR_VERIFY_TOKEN"        # Webhook 验证令牌（自定义）
+  
+  # Webhook 配置
+  webhook_url: "https://your-domain.com/webhook"  # 你的 Webhook URL
+  
+  # API 版本
+  api_version: "v18.0"
+  
+  # 白名单配置（可选）
+  # 只允许这些电话号码使用 Bot
+  allowed_numbers:
+    - "+8613800138000"
+    - "+8613900139000"
+  
+  # 日志配置
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+
+# 使用说明：
+# 1. 复制此文件为 whatsapp.yaml
+# 2. 填入你的 WhatsApp Business API 凭证
+# 3. 配置 Webhook URL（需要 HTTPS）
+# 4. 在 Facebook Developers 控制台配置 Webhook
+# 5. 启动应用

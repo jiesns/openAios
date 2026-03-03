@@ -1,0 +1,4 @@
+# This directory stores runtime data
+# Subdirectories will be created automatically:
+# - cron_example/ - Example cron tasks
+# - pairing_demo/ - Example pairing configuration

@@ -1,0 +1,62 @@
+# AIOS v2 适配器配置示例
+
+# Telegram 适配器配置
+telegram:
+  enabled: true
+  bot_token: "${TELEGRAM_BOT_TOKEN}"  # 从环境变量读取
+  allowed_users: []  # 空表示允许所有用户
+  allowed_groups: []  # 空表示允许所有群组
+
+# Discord 适配器配置
+discord:
+  enabled: true
+  bot_token: "${DISCORD_BOT_TOKEN}"
+  application_id: "${DISCORD_APP_ID}"
+  allowed_guilds: []
+  allowed_roles: []
+
+# Slack 适配器配置
+slack:
+  enabled: false
+  bot_token: "${SLACK_BOT_TOKEN}"  # xoxb-...
+  app_token: "${SLACK_APP_TOKEN}"  # xapp-...
+  allowed_workspaces: []
+  allowed_channels: []
+
+# 微信适配器配置
+wechat:
+  enabled: false
+  hot_reload: true  # 保持登录状态
+  allowed_users: []  # 用户昵称列表
+  allowed_groups: []  # 群组名称列表
+
+# 钉钉适配器配置
+dingtalk:
+  enabled: false
+  webhook_url: "${DINGTALK_WEBHOOK_URL}"
+  secret: "${DINGTALK_SECRET}"
+  app_key: "${DINGTALK_APP_KEY}"  # 可选，Stream 模式
+  app_secret: "${DINGTALK_APP_SECRET}"  # 可选，Stream 模式
+  allowed_groups: []
+
+# 飞书适配器配置
+feishu:
+  enabled: false
+  webhook_url: "${FEISHU_WEBHOOK_URL}"
+  secret: "${FEISHU_SECRET}"
+  app_id: "${FEISHU_APP_ID}"  # 可选，事件订阅
+  app_secret: "${FEISHU_APP_SECRET}"  # 可选，事件订阅
+  verification_token: "${FEISHU_VERIFICATION_TOKEN}"  # 可选
+  allowed_groups: []
+
+# 技能注册表配置
+skills:
+  registry_path: "./data/skills/registry"
+  install_dir: "./data/skills/installed"
+  auto_update: false
+
+# 代理配置
+agent:
+  default_model: "gpt-4"
+  max_tokens: 4000
+  temperature: 0.7

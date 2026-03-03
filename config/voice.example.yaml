@@ -1,0 +1,116 @@
+# AIOS 语音交互系统配置示例
+# 复制此文件为 voice.yaml 并根据需要修改
+
+# STT（语音识别）配置
+stt:
+  # 引擎选择: whisper, azure, google
+  engine: whisper
+  
+  # 语言代码
+  language: zh-CN
+  
+  # Whisper 模型大小: tiny, base, small, medium, large
+  model_size: base
+  
+  # Azure Speech 配置（如果使用 azure 引擎）
+  # api_key: your_azure_speech_key
+  # region: eastus
+  
+  # Google Cloud Speech 配置（如果使用 google 引擎）
+  # credentials_path: /path/to/credentials.json
+
+# TTS（语音合成）配置
+tts:
+  # 引擎选择: native, azure, google
+  engine: native
+  
+  # 语音 ID（可选，使用引擎默认语音）
+  # voice: zh-CN-XiaoxiaoNeural  # Azure
+  # voice: zh-CN-Standard-A       # Google
+  
+  # 语速（0.25-4.0，默认 1.0）
+  rate: 1.0
+  
+  # 音调（-20.0 到 +20.0，默认 0.0）
+  pitch: 0.0
+  
+  # 音量（0.0-1.0，默认 1.0）
+  volume: 1.0
+  
+  # Azure Speech 配置（如果使用 azure 引擎）
+  # api_key: your_azure_speech_key
+  # region: eastus
+  
+  # Google Cloud TTS 配置（如果使用 google 引擎）
+  # credentials_path: /path/to/credentials.json
+
+# 唤醒词配置
+wake_word:
+  # 是否启用唤醒词检测
+  enabled: true
+  
+  # 检测器类型: simple, porcupine
+  detector_type: simple
+  
+  # 唤醒词列表
+  wake_words:
+    - hey aios
+    - 小爱
+  
+  # 灵敏度（0.0-1.0，默认 0.5）
+  sensitivity: 0.5
+  
+  # 检查间隔（秒，仅用于简单检测器）
+  check_interval: 2.0
+  
+  # Porcupine Access Key（如果使用 porcupine 检测器）
+  # 获取: https://console.picovoice.ai/
+  # access_key: your_picovoice_access_key
+
+# 语音助手配置
+assistant:
+  # 指令超时时间（秒）
+  command_timeout: 5.0
+  
+  # 上下文窗口大小（保留的会话数）
+  context_window: 5
+  
+  # 是否自动启动
+  auto_start: false
+  
+  # 离线模式（优先使用本地引擎）
+  offline_mode: false
+
+# 音频配置
+audio:
+  # 采样率（Hz）: 8000, 16000, 22050, 44100, 48000
+  sample_rate: 16000
+  
+  # 块大小（样本数）
+  chunk_size: 1024
+  
+  # 通道数: 1 (单声道), 2 (立体声)
+  channels: 1
+  
+  # 输入设备索引（可选，使用默认设备）
+  # input_device: 0
+  
+  # 输出设备索引（可选，使用默认设备）
+  # output_device: 0
+
+# 环境变量优先级更高
+# 可以通过以下环境变量覆盖配置:
+#
+# STT:
+#   AIOS_STT_ENGINE=whisper
+#   AIOS_STT_LANGUAGE=zh-CN
+#   AZURE_SPEECH_KEY=your_key
+#   AZURE_SPEECH_REGION=eastus
+#   GOOGLE_APPLICATION_CREDENTIALS=/path/to/credentials.json
+#
+# TTS:
+#   AIOS_TTS_ENGINE=native
+#   AIOS_TTS_VOICE=zh-CN-XiaoxiaoNeural
+#
+# Wake Word:
+#   PICOVOICE_ACCESS_KEY=your_key

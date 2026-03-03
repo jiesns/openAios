@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "agent_id": "example_agent",
+  "tasks": [
+    {
+      "task_id": "beijing_task",
+      "schedule": "0 9 * * *",
+      "prompt": "北京时间 9:00 的任务",
+      "name": "北京时间任务",
+      "description": null,
+      "timezone": "Asia/Shanghai",
+      "enabled": true,
+      "max_retries": 0,
+      "retry_delay": 60,
+      "timeout": 300,
+      "notify_on_success": false,
+      "notify_on_failure": true,
+      "created_at": "2026-03-01T22:01:54.820987",
+      "updated_at": "2026-03-01T22:01:54.820987"
+    },
+    {
+      "task_id": "newyork_task",
+      "schedule": "0 9 * * *",
+      "prompt": "纽约时间 9:00 的任务",
+      "name": "纽约时间任务",
+      "description": null,
+      "timezone": "America/New_York",
+      "enabled": true,
+      "max_retries": 0,
+      "retry_delay": 60,
+      "timeout": 300,
+      "notify_on_success": false,
+      "notify_on_failure": true,
+      "created_at": "2026-03-01T22:01:54.823662",
+      "updated_at": "2026-03-01T22:01:54.823664"
+    },
+    {
+      "task_id": "london_task",
+      "schedule": "0 9 * * *",
+      "prompt": "伦敦时间 9:00 的任务",
+      "name": "伦敦时间任务",
+      "description": null,
+      "timezone": "Europe/London",
+      "enabled": true,
+      "max_retries": 0,
+      "retry_delay": 60,
+      "timeout": 300,
+      "notify_on_success": false,
+      "notify_on_failure": true,
+      "created_at": "2026-03-01T22:01:54.831004",
+      "updated_at": "2026-03-01T22:01:54.831011"
+    }
+  ]
+}

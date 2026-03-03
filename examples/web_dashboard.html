@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIOS 知识图谱管理面板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .card h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .entity-list {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .entity-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .entity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .entity-info {
+            flex: 1;
+        }
+        
+        .entity-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .entity-type {
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .entity-actions button {
+            padding: 6px 12px;
+            font-size: 12px;
+            width: auto;
+            margin-left: 5px;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 AIOS 知识图谱管理面板</h1>
+            <p>创建和管理你的知识图谱</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-value" id="entityCount">0</div>
+                <div class="stat-label">实体总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="relationCount">0</div>
+                <div class="stat-label">关系总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="typeCount">0</div>
+                <div class="stat-label">实体类型</div>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>➕ 添加实体</h2>
+                <div id="addEntityMessage" class="message"></div>
+                <form id="addEntityForm">
+                    <div class="form-group">
+                        <label>名称</label>
+                        <input type="text" id="entityName" required placeholder="例如：张三">
+                    </div>
+                    <div class="form-group">
+                        <label>类型</label>
+                        <select id="entityType" required>
+                            <option value="">选择类型</option>
+                            <option value="Person">人物 (Person)</option>
+                            <option value="Organization">组织 (Organization)</option>
+                            <option value="Project">项目 (Project)</option>
+                            <option value="Technology">技术 (Technology)</option>
+                            <option value="File">文件 (File)</option>
+                            <option value="Concept">概念 (Concept)</option>
+                            <option value="Task">任务 (Task)</option>
+                            <option value="Event">事件 (Event)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>属性 (JSON 格式，可选)</label>
+                        <textarea id="entityAttributes" rows="3" placeholder='{"role": "开发者"}'></textarea>
+                    </div>
+                    <button type="submit">创建实体</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h2>🔗 添加关系</h2>
+                <div id="addRelationMessage" class="message"></div>
+                <form id="addRelationForm">
+                    <div class="form-group">
+                        <label>源实体 ID</label>
+                        <input type="text" id="subjectId" required placeholder="entity_xxx">
+                    </div>
+                    <div class="form-group">
+                        <label>目标实体 ID</label>
+                        <input type="text" id="objectId" required placeholder="entity_yyy">
+                    </div>
+                    <div class="form-group">
+                        <label>关系类型</label>
+                        <select id="relationType" required>
+                            <option value="">选择关系</option>
+                            <option value="MANAGES">管理 (MANAGES)</option>
+                            <option value="WORKS_ON">工作于 (WORKS_ON)</option>
+                            <option value="USES">使用 (USES)</option>
+                            <option value="DEPENDS_ON">依赖 (DEPENDS_ON)</option>
+                            <option value="RELATED_TO">关联 (RELATED_TO)</option>
+                            <option value="BELONGS_TO">属于 (BELONGS_TO)</option>
+                            <option value="PART_OF">部分 (PART_OF)</option>
+                        </select>
+                    </div>
+                    <button type="submit">创建关系</button>
+                </form>
+            </div>
+            
+            <div class="card">
+                <h2>🔍 快速操作</h2>
+                <button onclick="refreshData()" style="margin-bottom: 10px;">刷新数据</button>
+                <button onclick="openVisualization()" style="margin-bottom: 10px;">打开可视化</button>
+                <button onclick="openApiDocs()" style="margin-bottom: 10px;">查看 API 文档</button>
+                <button onclick="exportData()">导出数据</button>
+            </div>
+        </div>
+        
+        <div class="entity-list">
+            <h2 style="margin-bottom: 15px;">📋 实体列表</h2>
+            <div id="entityListContainer">
+                <p style="color: #999; text-align: center;">加载中...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        
+        // 显示消息
+        function showMessage(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.className = `message ${type} show`;
+            setTimeout(() => {
+                el.className = 'message';
+            }, 3000);
+        }
+        
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_URL}/stats`);
+                const stats = await response.json();
+                
+                document.getElementById('entityCount').textContent = stats.total_entities || 0;
+                document.getElementById('relationCount').textContent = stats.total_relations || 0;
+                
+                // 计算类型数
+                const entities = await fetch(`${API_URL}/entities`).then(r => r.json());
+                const types = new Set(entities.map(e => e.type));
+                document.getElementById('typeCount').textContent = types.size;
+            } catch (error) {
+                console.error('加载统计失败:', error);
+            }
+        }
+        
+        // 加载实体列表
+        async function loadEntities() {
+            try {
+                const response = await fetch(`${API_URL}/entities`);
+                const entities = await response.json();
+                
+                const container = document.getElementById('entityListContainer');
+                
+                if (entities.length === 0) {
+                    container.innerHTML = '<p style="color: #999; text-align: center;">暂无数据</p>';
+                    return;
+                }
+                
+                container.innerHTML = entities.map(entity => `
+                    <div class="entity-item">
+                        <div class="entity-info">
+                            <div class="entity-name">${entity.name}</div>
+                            <div class="entity-type">${entity.type} • ID: ${entity.id}</div>
+                        </div>
+                        <div class="entity-actions">
+                            <button onclick="copyId('${entity.id}')">复制 ID</button>
+                            <button onclick="deleteEntity('${entity.id}', '${entity.name}')">删除</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('加载实体失败:', error);
+                document.getElementById('entityListContainer').innerHTML = 
+                    '<p style="color: #f44336; text-align: center;">加载失败</p>';
+            }
+        }
+        
+        // 添加实体
+        document.getElementById('addEntityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('entityName').value;
+            const type = document.getElementById('entityType').value;
+            const attributesStr = document.getElementById('entityAttributes').value;
+            
+            let attributes = {};
+            if (attributesStr) {
+                try {
+                    attributes = JSON.parse(attributesStr);
+                } catch (error) {
+                    showMessage('addEntityMessage', '属性 JSON 格式错误', 'error');
+                    return;
+                }
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/entities`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({name, type, attributes})
+                });
+                
+                if (response.ok) {
+                    const entity = await response.json();
+                    showMessage('addEntityMessage', `✅ 创建成功！ID: ${entity.id}`, 'success');
+                    document.getElementById('addEntityForm').reset();
+                    refreshData();
+                } else {
+                    showMessage('addEntityMessage', '创建失败', 'error');
+                }
+            } catch (error) {
+                showMessage('addEntityMessage', `错误: ${error.message}`, 'error');
+            }
+        });
+        
+        // 添加关系
+        document.getElementById('addRelationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const subject_id = document.getElementById('subjectId').value;
+            const object_id = document.getElementById('objectId').value;
+            const relation_type = document.getElementById('relationType').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/relations`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({subject_id, object_id, relation_type})
+                });
+                
+                if (response.ok) {
+                    showMessage('addRelationMessage', '✅ 关系创建成功！', 'success');
+                    document.getElementById('addRelationForm').reset();
+                    refreshData();
+                } else {
+                    const error = await response.json();
+                    showMessage('addRelationMessage', `创建失败: ${error.detail}`, 'error');
+                }
+            } catch (error) {
+                showMessage('addRelationMessage', `错误: ${error.message}`, 'error');
+            }
+        });
+        
+        // 复制 ID
+        function copyId(id) {
+            navigator.clipboard.writeText(id);
+            alert(`已复制 ID: ${id}`);
+        }
+        
+        // 删除实体
+        async function deleteEntity(id, name) {
+            if (!confirm(`确定要删除 "${name}" 吗？`)) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/entities/${id}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    alert('删除成功');
+                    refreshData();
+                } else {
+                    alert('删除失败');
+                }
+            } catch (error) {
+                alert(`错误: ${error.message}`);
+            }
+        }
+        
+        // 刷新数据
+        function refreshData() {
+            loadStats();
+            loadEntities();
+        }
+        
+        // 打开可视化
+        function openVisualization() {
+            window.open(`${API_URL}/visualization`, '_blank');
+        }
+        
+        // 打开 API 文档
+        function openApiDocs() {
+            window.open(`${API_URL}/docs`, '_blank');
+        }
+        
+        // 导出数据
+        async function exportData() {
+            try {
+                const entities = await fetch(`${API_URL}/entities`).then(r => r.json());
+                const relations = await fetch(`${API_URL}/relations`).then(r => r.json());
+                
+                const data = {
+                    entities,
+                    relations,
+                    exported_at: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `knowledge_graph_${Date.now()}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                alert(`导出失败: ${error.message}`);
+            }
+        }
+        
+        // 初始化
+        window.addEventListener('load', () => {
+            refreshData();
+            // 每 30 秒自动刷新
+            setInterval(refreshData, 30000);
+        });
+    </script>
+</body>
+</html>
